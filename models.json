@@ -1,0 +1,68 @@
+{
+  "revision": "9eb9b04390a6b57c97b2fe6cd9c9e3bffb4097f0",
+  "models": [
+    {
+      "id": "clas_lihkgcat",
+      "task": "clas",
+      "language": "zh",
+      "alias": "tfkit_zh_lihkg_small",
+      "path": "albert_chinese_small/clas_lihkgcat/model.pt",
+      "bytes": 19029186,
+      "sha256": "abb629ec8624a5652d6a00fdd92806bfa783f0cfa030e3691c2b439c25277f7c"
+    },
+    {
+      "id": "clas_udicstm",
+      "task": "clas",
+      "language": "zh",
+      "alias": "tfkit_zh_stm_small",
+      "path": "albert_chinese_small/clas_udicstm/model.pt",
+      "bytes": 18979258,
+      "sha256": "6cd834c9942fc77dcbba73602356bef6db161b1e1d3ee3b65c7a0c8062b519eb"
+    },
+    {
+      "id": "gen_dream",
+      "task": "gen",
+      "language": "zh",
+      "alias": "tfkit_zh_dream_small",
+      "path": "albert_chinese_small/gen_dream/model.pt",
+      "bytes": 51513122,
+      "sha256": "5db645e2f93538b08c823634cbe2fe643bf9eb435237b7428f8d67c3fbac5562"
+    },
+    {
+      "id": "gen_pttchat",
+      "task": "gen",
+      "language": "zh",
+      "alias": "tfkit_zh_chatptt_small",
+      "path": "albert_chinese_small/gen_pttchat/model.pt",
+      "bytes": 51513143,
+      "sha256": "f8f56981497738bd14aceb7629be2e4a68a4e7c501ef353f55ecf65a8cd0438a"
+    },
+    {
+      "id": "qa_enmrc",
+      "task": "qa",
+      "language": "en",
+      "alias": "tfkit_en_mrc_small",
+      "path": "albert_chinese_small/qa_enmrc/model.pt",
+      "bytes": 18979167,
+      "sha256": "cf21c534746a4c40b36aba755774db2046d15b499958306a447c849cc9c14544"
+    },
+    {
+      "id": "qa_zhmrc",
+      "task": "qa",
+      "language": "zh",
+      "alias": "tfkit_zh_mrc_small",
+      "path": "albert_chinese_small/qa_zhmrc/model.pt",
+      "bytes": 18979167,
+      "sha256": "7a97b0b13de462c29dfb84074220a6b1b90add0309141dffc78fe497c607486a"
+    },
+    {
+      "id": "tag_clner",
+      "task": "tag",
+      "language": "zh",
+      "alias": "tfkit_zh_ner_small",
+      "path": "albert_chinese_small/tag_clner/model.pt",
+      "bytes": 19008892,
+      "sha256": "fab414836d0088f4bc5ec66b1326ed98d2aaa350ea0a0606fe95cf745cb69b5c"
+    }
+  ]
+}
