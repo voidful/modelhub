@@ -24,6 +24,17 @@ class Checkpoints(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected one, found two"):
             verify(self.copy, self.models[0], self.models)
 
+    def test_verify_shows_expected_and_actual_digests_for_equal_sizes(self):
+        self.copy.write_bytes(b"abce")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch") as caught:
+            verify(self.copy, self.models[0], self.models)
+        self.assertIn(self.models[0]["sha256"], str(caught.exception))
+        self.assertIn(hashlib.sha256(b"abce").hexdigest(), str(caught.exception))
+
+        self.copy.write_bytes(b"abc")
+        with self.assertRaisesRegex(ValueError, "size mismatch: expected 4 bytes, got 3"):
+            verify(self.copy, self.models[0], self.models)
+
     def test_incomplete_or_corrupt(self):
         for data in (b"", b"abc", b"abce", b"version https://git-lfs.github.com/spec/v1\n"):
             self.copy.write_bytes(data)

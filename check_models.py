@@ -35,7 +35,7 @@ def load_models(path):
     return models
 
 
-def identify(path, models):
+def fingerprint(path):
     """Hash raw bytes in chunks. No deserialization or network access."""
     if not path.is_file():
         raise ValueError(f"{path}: missing file. Run 'list' for download URLs.")
@@ -47,18 +47,28 @@ def identify(path, models):
                 raise ValueError(f"{path}: Git LFS pointer. Fetch the actual checkpoint.")
             size += len(chunk)
             digest.update(chunk)
-    sha = digest.hexdigest()
+    return size, digest.hexdigest()
+
+
+def identify(path, models, *, expected=None):
+    size, sha = fingerprint(path)
     for item in models:
         if item["sha256"] == sha and item["bytes"] == size:
             return item
+    if expected is not None:
+        label = f"{path}: {expected['id']}"
+        if size != expected["bytes"]:
+            raise ValueError(f"{label} size mismatch: expected {expected['bytes']} bytes, got {size}")
+        raise ValueError(
+            f"{label} SHA-256 mismatch ({size} bytes).\n"
+            f"Expected {expected['sha256']}\n"
+            f"Actual   {sha}"
+        )
     raise ValueError(f"{path}: unknown file ({size} bytes, SHA-256 {sha})")
 
 
 def verify(path, expected, models):
-    try:
-        found = identify(path, models)
-    except ValueError as exc:
-        raise ValueError(f"{expected['id']} expects {expected['bytes']} bytes. {exc}") from exc
+    found = identify(path, models, expected=expected)
     if found["id"] != expected["id"]:
         raise ValueError(f"{path}: expected {expected['id']}, found {found['id']}")
     return found
