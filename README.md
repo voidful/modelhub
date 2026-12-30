@@ -4,6 +4,8 @@ Seven original PyTorch files with a versioned [catalog](models.json).
 Use Python 3.8+ to verify a checkout or identify a renamed download.
 The checker works offline and reads bytes only.
 
+[Checkpoint checks](check_models.py) · [Tests](tests)
+
 ## 中文問答該選哪一個？
 
 中文閱讀理解選 [qa_zhmrc](albert_chinese_small/qa_zhmrc/model.pt)，
